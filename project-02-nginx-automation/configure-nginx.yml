@@ -1,0 +1,44 @@
+---
+- name: Configure Nginx web server
+  hosts: web_servers
+  become: true
+
+  tasks:
+    - name: Create website directory
+      ansible.builtin.file:
+        path: /var/www/nginx-demo
+        state: directory
+        owner: www-data
+        group: www-data
+        mode: '0755'
+
+    - name: Configure Nginx server block
+      ansible.builtin.copy:
+        dest: /etc/nginx/conf.d/lab-site.conf
+        owner: root
+        group: root
+        mode: '0644'
+        content: |
+          server {
+              listen 80;
+              server_name _;
+              root /var/www/nginx-demo;
+              index index.html;
+
+              location / {
+                  try_files $uri $uri/ =404;
+              }
+          }
+      notify: Validate Nginx configuration
+
+  handlers:
+    - name: Validate Nginx configuration
+      ansible.builtin.command: nginx -t
+      changed_when: false
+      notify: Reload Nginx
+
+    - name: Reload Nginx
+      ansible.builtin.systemd_service:
+        name: nginx
+        state: reloaded
+

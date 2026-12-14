@@ -1,0 +1,13 @@
+---
+- name: Deploy website to Nginx
+  hosts: web_servers
+  become: true
+
+  tasks:
+    - name: Copy website HTML file
+      ansible.builtin.copy:
+        src: files/index.html
+        dest: /var/www/nginx-demo/index.html
+        owner: www-data
+        group: www-data
+        mode: '0644'

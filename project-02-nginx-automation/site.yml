@@ -1,0 +1,9 @@
+---
+- name: Install Nginx
+  ansible.builtin.import_playbook: install-nginx.yml
+
+- name: Configure Nginx
+  ansible.builtin.import_playbook: configure-nginx.yml
+
+- name: Deploy website
+  ansible.builtin.import_playbook: deploy-website.yml
