@@ -1,0 +1,13 @@
+---
+- name: Install Node.js application dependencies
+  hosts: app_servers
+  become: true
+
+  tasks:
+    - name: Install npm dependencies using package lock
+      ansible.builtin.command:
+        cmd: npm ci --omit=dev
+        chdir: /opt/nodeapp/app
+      become_user: nodeapp
+      args:
+        creates: /opt/nodeapp/app/node_modules/express

@@ -1,0 +1,12 @@
+---
+- name: Validate Node.js application
+  hosts: app_servers
+  become: true
+
+  tasks:
+    - name: Run application build validation
+      ansible.builtin.command:
+        cmd: npm run build
+        chdir: /opt/nodeapp/app
+      become_user: nodeapp
+      changed_when: false

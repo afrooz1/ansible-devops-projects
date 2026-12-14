@@ -1,0 +1,8 @@
+---
+- import_playbook: install-nodejs.yml
+- import_playbook: create-app-user.yml
+- import_playbook: create-app-directory.yml
+- import_playbook: deploy-app-files.yml
+- import_playbook: install-dependencies.yml
+- import_playbook: validate-app.yml
+- import_playbook: configure-nodeapp-service.yml

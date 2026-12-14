@@ -1,0 +1,13 @@
+---
+- name: Create Node.js application user
+  hosts: app_servers
+  become: true
+
+  tasks:
+    - name: Create nodeapp user
+      ansible.builtin.user:
+        name: nodeapp
+        comment: Node.js Application User
+        shell: /usr/sbin/nologin
+        create_home: true
+        state: present

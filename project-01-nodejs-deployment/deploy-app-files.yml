@@ -1,0 +1,13 @@
+---
+- name: Deploy Node.js application files
+  hosts: app_servers
+  become: true
+
+  tasks:
+    - name: Copy application files to VM2
+      ansible.builtin.copy:
+        src: app/
+        dest: /opt/nodeapp/app/
+        owner: nodeapp
+        group: nodeapp
+        mode: '0644'

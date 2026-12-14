@@ -1,0 +1,13 @@
+{
+  "name": "ansible-nodejs-app",
+  "version": "1.0.0",
+  "description": "Node.js application deployed using Ansible",
+  "main": "server.js",
+  "scripts": {
+    "build": "node --check server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

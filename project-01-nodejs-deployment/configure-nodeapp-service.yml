@@ -1,0 +1,42 @@
+
+---
+- name: Configure Node.js systemd service
+  hosts: app_servers
+  become: true
+
+  tasks:
+    - name: Create Node.js systemd service file
+      ansible.builtin.copy:
+        dest: /etc/systemd/system/nodeapp.service
+        owner: root
+        group: root
+        mode: '0644'
+        content: |
+          [Unit]
+          Description=Node.js Ansible Demo Application
+          After=network.target
+
+          [Service]
+          Type=simple
+          User=nodeapp
+          Group=nodeapp
+          WorkingDirectory=/opt/nodeapp/app
+          Environment=NODE_ENV=production
+          Environment=PORT=3000
+          ExecStart=/usr/bin/node /opt/nodeapp/app/server.js
+          Restart=on-failure
+          RestartSec=5
+
+          [Install]
+          WantedBy=multi-user.target
+      register: service_file
+
+    - name: Reload systemd configuration
+      ansible.builtin.command: systemctl daemon-reload
+      when: service_file.changed
+
+    - name: Enable and start Node.js application
+      ansible.builtin.systemd_service:
+        name: nodeapp
+        enabled: true
+        state: started

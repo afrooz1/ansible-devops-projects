@@ -1,0 +1,17 @@
+---
+- name: Install Node.js and npm
+  hosts: app_servers
+  become: true
+
+  tasks:
+    - name: Update APT package chache
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Install Node.js and npm
+      ansible.builtin.apt:
+        name:
+          - nodejs
+          - npm
+        state: present
