@@ -1,0 +1,14 @@
+---
+- name: Create directories using variables and loops
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Create DevOps directories dynamically
+      ansible.builtin.file:
+        path: "{{ devops_base_dir }}/{{ item.name }}"
+        state: directory
+        owner: "{{ deploy_user }}"
+        group: "{{ deploy_group }}"
+        mode: "{{ item.mode }}"
+      loop: "{{ devops_directories }}"

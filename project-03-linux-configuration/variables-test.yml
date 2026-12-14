@@ -1,0 +1,25 @@
+---
+- name: Test Ansible variables
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Display deployment user
+      ansible.builtin.debug:
+        msg: "Deployment user is {{ deploy_user }}"
+
+    - name: Display deployment group
+      ansible.builtin.debug:
+        msg: "Deployment group is {{ deploy_group }}"
+
+    - name: Display DevOps base directory
+      ansible.builtin.debug:
+        msg: "Base directory is {{ devops_base_dir }}"
+
+    - name: Display essential packages
+      ansible.builtin.debug:
+        var: essential_packages
+
+    - name: Display configured directories
+      ansible.builtin.debug:
+        var: devops_directories

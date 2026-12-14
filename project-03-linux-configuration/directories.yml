@@ -1,0 +1,18 @@
+---
+- name: Configure DevOps directory structure
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Create DevOps directories
+      ansible.builtin.file:
+        path: "{{ item.path }}"
+        state: directory
+        owner: deploy
+        group: devops
+        mode: "{{ item.mode }}"
+      loop:
+        - { path: "/opt/devops", mode: "0755" }
+        - { path: "/opt/devops/scripts", mode: "0755" }
+        - { path: "/opt/devops/logs", mode: "0750" }
+        - { path: "/opt/devops/config", mode: "0750" }

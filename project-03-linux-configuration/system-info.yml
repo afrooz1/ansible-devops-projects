@@ -1,0 +1,24 @@
+---
+- name: Gather Linux server information
+  hosts: all
+
+  tasks:
+    - name: Display hostname
+      ansible.builtin.debug:
+        msg: "Hostname: {{ ansible_facts['hostname'] }}"
+
+    - name: Display operating system
+      ansible.builtin.debug:
+        msg: "OS: {{ ansible_facts['distribution'] }} {{ ansible_facts['distribution_version'] }}"
+
+    - name: Display IP address
+      ansible.builtin.debug:
+        msg: "IP Address: {{ ansible_facts['default_ipv4']['address'] }}"
+
+    - name: Display CPU information
+      ansible.builtin.debug:
+        msg: "Virtual CPUs: {{ ansible_facts['processor_vcpus'] }}"
+
+    - name: Display memory
+      ansible.builtin.debug:
+        msg: "Total Memory: {{ ansible_facts['memtotal_mb'] }} MB"

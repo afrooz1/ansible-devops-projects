@@ -1,0 +1,20 @@
+---
+- name: Manage Linux users and groups
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Create devops groups
+      ansible.builtin.group:
+        name: devops
+        state: present
+
+    - name: Create deploy user
+      ansible.builtin.user:
+        name: deploy
+        comment: Deployment User
+        group: devops
+        home: /home/deploy
+        shell: /bin/bash
+        create_home: true
+        state: present

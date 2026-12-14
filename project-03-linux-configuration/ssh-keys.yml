@@ -1,0 +1,19 @@
+---
+- name: Configure SSH access for deploy user
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Create SSH directory for deploy user
+      ansible.builtin.file:
+        path: /home/deploy/.ssh
+        state: directory
+        owner: deploy
+        group: devops
+        mode: '0700'
+
+    - name: Install control node public key
+      ansible.builtin.authorized_key:
+        user: deploy
+        state: present
+        key: "{{ lookup('file', '/root/.ssh/id_ed25519.pub') }}"

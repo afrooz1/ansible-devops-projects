@@ -1,0 +1,15 @@
+---
+- name: Configure users and groups
+  ansible.builtin.import_playbook: users-groups.yml
+
+- name: Install essential packages
+  ansible.builtin.import_playbook: packages.yml
+
+- name: Configure directories
+  ansible.builtin.import_playbook: directories.yml
+
+- name: Configure SSH access
+  ansible.builtin.import_playbook: ssh-keys.yml
+
+- name: Install web server packages
+  ansible.builtin.import_playbook: web-server-packages.yml

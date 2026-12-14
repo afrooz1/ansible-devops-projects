@@ -1,0 +1,20 @@
+---
+- name: Install essential Linux packages
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Update APT package cache
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Install essential packages
+      ansible.builtin.apt:
+        name:
+          - curl
+          - git
+          - unzip
+          - htop
+          - tree
+        state: present

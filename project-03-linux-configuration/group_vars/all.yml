@@ -1,0 +1,20 @@
+---
+deploy_user: deploy
+deploy_group: devops
+
+devops_base_dir: /opt/devops
+
+devops_directories:
+  - name: scripts
+    mode: '0755'
+  - name: logs
+    mode: '0750'
+  - name: config
+    mode: '0750'
+
+essential_packages:
+  - curl
+  - git
+  - unzip
+  - htop
+  - tree

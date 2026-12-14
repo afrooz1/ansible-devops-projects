@@ -1,0 +1,19 @@
+---
+- name: Practice Ansible conditions
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Display operating system
+      ansible.builtin.debug:
+        msg: "Operating system: {{ ansible_facts['distribution'] }}"
+
+    - name: Display Ubuntu-specific message
+      ansible.builtin.debug:
+        msg: "This server is running Ubuntu."
+      when: ansible_facts['distribution'] == "Ubuntu"
+
+    - name: Display Debian-specific message
+      ansible.builtin.debug:
+        msg: "This server is running Debian."
+      when: ansible_facts['distribution'] == "Debian"

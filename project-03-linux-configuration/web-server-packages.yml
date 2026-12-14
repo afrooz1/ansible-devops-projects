@@ -1,0 +1,17 @@
+---
+- name: Install packages based on server role
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Install Nginx on web servers only
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+      when: "'web_servers' in group_names"
+
+    - name: Display server role
+      ansible.builtin.debug:
+        msg: "This server belongs to {{ group_names }}"
