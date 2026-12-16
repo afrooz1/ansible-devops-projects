@@ -1,0 +1,9 @@
+---
+- name: Install Docker
+  import_playbook: install-docker.yml
+
+- name: Deploy Node.js application
+  import_playbook: deploy-nodeapp.yml
+
+- name: Deploy Nginx reverse proxy
+  import_playbook: deploy-nginx.yml

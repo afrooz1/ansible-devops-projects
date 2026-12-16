@@ -1,0 +1,55 @@
+---
+- name: Deploy Node.js application using Docker Compose
+  hosts: app_servers
+  become: true
+
+  tasks:
+    - name: Create application deployment directory
+      ansible.builtin.file:
+        path: /opt/nodeapp
+        state: directory
+        mode: '0755'
+
+    - name: Create application directory
+      ansible.builtin.file:
+        path: /opt/nodeapp/app
+        state: directory
+        mode: '0755'
+
+    - name: Create Docker configuration directory
+      ansible.builtin.file:
+        path: /opt/nodeapp/docker
+        state: directory
+        mode: '0755'
+
+    - name: Copy application files
+      ansible.builtin.copy:
+        src: app/
+        dest: /opt/nodeapp/app/
+        mode: '0644'
+
+    - name: Copy Docker Compose file
+      ansible.builtin.copy:
+        src: docker/docker-compose.yml
+        dest: /opt/nodeapp/docker/docker-compose.yml
+        mode: '0644'
+
+    - name: Build and start Node.js container
+      community.docker.docker_compose_v2:
+        project_src: /opt/nodeapp/docker
+        state: present
+        build: policy
+
+    - name: Verify Node.js application health
+      ansible.builtin.uri:
+        url: http://127.0.0.1:3000/health
+        method: GET
+        status_code: 200
+      register: app_health
+      retries: 5
+      delay: 3
+      until: app_health.status == 200
+
+    - name: Display application health
+      ansible.builtin.debug:
+        var: app_health.json

@@ -1,0 +1,35 @@
+---
+- name: Deploy Nginx reverse proxy using Docker Compose
+  hosts: web_servers
+  become: true
+
+  tasks:
+    - name: Create Nginx deployment directory
+      ansible.builtin.file:
+        path: /opt/nginx
+        state: directory
+        mode: '0755'
+
+    - name: Copy Nginx configuration
+      ansible.builtin.template:
+        src: nginx/nginx.conf.j2
+        dest: /opt/nginx/nginx.conf
+        mode: '0644'
+
+    - name: Copy Docker Compose file
+      ansible.builtin.copy:
+        src: nginx/docker-compose.yml
+        dest: /opt/nginx/docker-compose.yml
+        mode: '0644'
+
+    - name: Pull Nginx image and start container
+      community.docker.docker_compose_v2:
+        project_src: /opt/nginx
+        state: present
+        recreate: auto
+
+    - name: Verify Nginx is responding
+      ansible.builtin.uri:
+        url: http://127.0.0.1/
+        method: GET
+        status_code: 200

@@ -1,0 +1,9 @@
+services:
+  nodeapp:
+    build:
+      context: ../app
+      dockerfile: Dockerfile
+    container_name: nodeapp
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
